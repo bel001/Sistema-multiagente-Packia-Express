@@ -1,0 +1,35 @@
+import React from 'react'
+
+type Props = { className?: string }
+const base = (children: React.ReactNode, className='') => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className || 'h-5 w-5'} aria-hidden="true">{children}</svg>
+export const Icons = {
+  home: ({className}:Props={}) => base(<><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M9 20v-6h6v6"/></>,className),
+  plusBox: ({className}:Props={}) => base(<><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></>,className),
+  package: ({className}:Props={}) => base(<><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 11.5V21"/></>,className),
+  search: ({className}:Props={}) => base(<><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></>,className),
+  calculator: ({className}:Props={}) => base(<><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></>,className),
+  bell: ({className}:Props={}) => base(<><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></>,className),
+  ticket: ({className}:Props={}) => base(<><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Z"/><path d="M12 8v8"/></>,className),
+  chat: ({className}:Props={}) => base(<><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/><path d="M8 9h8M8 13h5"/></>,className),
+  user: ({className}:Props={}) => base(<><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>,className),
+  inbox: ({className}:Props={}) => base(<><path d="M4 4h16l2 10v6H2v-6L4 4Z"/><path d="M2 14h5l2 3h6l2-3h5"/></>,className),
+  scan: ({className}:Props={}) => base(<><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><path d="M7 12h10"/></>,className),
+  workflow: ({className}:Props={}) => base(<><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a5 5 0 0 1 5 5v4M15 18h-4a5 5 0 0 1-5-5V9"/></>,className),
+  shield: ({className}:Props={}) => base(<><path d="M12 3 4 6v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></>,className),
+  warning: ({className}:Props={}) => base(<><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 18h.01"/></>,className),
+  history: ({className}:Props={}) => base(<><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></>,className),
+  route: ({className}:Props={}) => base(<><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h3a4 4 0 0 0 4-4v-6a4 4 0 0 1 4-4"/></>,className),
+  truck: ({className}:Props={}) => base(<><path d="M3 5h11v12H3zM14 9h4l3 3v5h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></>,className),
+  check: ({className}:Props={}) => base(<path d="m5 12 4 4L19 6"/>,className),
+  x: ({className}:Props={}) => base(<path d="m6 6 12 12M18 6 6 18"/>,className),
+  users: ({className}:Props={}) => base(<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></>,className),
+  chart: ({className}:Props={}) => base(<><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></>,className),
+  settings: ({className}:Props={}) => base(<><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21h-4v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H3v-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4a1.7 1.7 0 0 0 1-1.6V2h4v.1A1.7 1.7 0 0 0 15 4a1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.1v4H21a1.7 1.7 0 0 0-1.6 1Z"/></>,className),
+  logout: ({className}:Props={}) => base(<><path d="M10 17l5-5-5-5M15 12H3M21 3v18h-7"/></>,className),
+  menu: ({className}:Props={}) => base(<path d="M4 6h16M4 12h16M4 18h16"/>,className),
+  chevron: ({className}:Props={}) => base(<path d="m9 18 6-6-6-6"/>,className),
+  arrow: ({className}:Props={}) => base(<path d="M5 12h14M13 6l6 6-6 6"/>,className),
+  clock: ({className}:Props={}) => base(<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,className),
+  filter: ({className}:Props={}) => base(<path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z"/>,className),
+  eye: ({className}:Props={}) => base(<><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></>,className),
+}

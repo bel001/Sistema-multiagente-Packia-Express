@@ -1,0 +1,20 @@
+'use client'
+import { useEffect,useMemo,useState } from 'react'
+import Link from 'next/link'
+import DashboardShell from '@/components/DashboardShell'
+import SectionCard from '@/components/SectionCard'
+import StatusBadge from '@/components/StatusBadge'
+import EmptyState from '@/components/EmptyState'
+import { Icons } from '@/components/icons'
+import { api,Package } from '@/lib/api'
+
+export default function Page(){
+ const[rows,setRows]=useState<Package[]>([]);const[msg,setMsg]=useState('');const[busy,setBusy]=useState<number|null>(null)
+ async function load(){setRows(await api('/packages/my'))}useEffect(()=>{load()},[])
+ const active=useMemo(()=>rows.filter(p=>['Asignado a repartidor','Listo para despacho','En ruta','No entregado'].includes(p.status)).sort((a,b)=>(a.priority==='urgente'?-1:1)-(b.priority==='urgente'?-1:1)),[rows])
+ async function start(p:Package){setBusy(p.id);setMsg('');try{await api(`/packages/${p.id}/start-route`,{method:'POST',body:JSON.stringify({observation:'Salida confirmada desde la ruta del repartidor'})});setMsg(`${p.code} ahora está en ruta.`);load()}catch(e:any){setMsg(e.message)}finally{setBusy(null)}}
+ return <DashboardShell title="Ruta del día" subtitle="Secuencia de trabajo basada en prioridad y estado. La salida se confirma de forma individual para conservar trazabilidad.">
+  {msg&&<div className="mb-5 rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm font-bold text-cyan-800">{msg}</div>}
+  <div className="grid gap-6 xl:grid-cols-[.7fr_1.3fr]"><SectionCard title="Resumen de recorrido" description="Carga activa asignada a tu cuenta"><div className="rounded-2xl bg-[#081126] p-6 text-white"><div className="flex items-center gap-4"><div className="grid h-14 w-14 place-items-center rounded-2xl bg-cyan-400 text-[#081126]"><Icons.route className="h-7 w-7"/></div><div><p className="text-sm text-slate-400">Paradas activas</p><p className="text-3xl font-black">{active.length}</p></div></div><div className="mt-6 grid grid-cols-2 gap-3 text-sm"><div className="rounded-xl bg-white/5 p-3"><p className="text-slate-400">Distancia referencial</p><p className="mt-1 font-black">{active.reduce((s,p)=>s+(p.distance_km||0),0).toFixed(1)} km</p></div><div className="rounded-xl bg-white/5 p-3"><p className="text-slate-400">Urgentes</p><p className="mt-1 font-black">{active.filter(p=>p.priority==='urgente').length}</p></div></div></div><div className="mt-4 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-900">La ruta interprovincial se calcula con OSRM y fallback. La secuencia urbana se prioriza por urgencia y estado para esta versión del proyecto.</div></SectionCard><SectionCard title="Paradas asignadas" description="Inicia ruta o registra la visita según el estado">{active.length?<div className="space-y-3">{active.map((p,i)=><div key={p.id} className="flex flex-col gap-4 rounded-2xl border border-slate-200 p-4 sm:flex-row sm:items-start"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#081126] font-black text-cyan-300">{i+1}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><p className="font-black">{p.code}</p><StatusBadge status={p.status}/>{p.priority==='urgente'&&<span className="rounded-full bg-orange-50 px-2 py-1 text-xs font-bold text-orange-700">Urgente</span>}</div><p className="mt-2 text-sm font-semibold text-slate-700">{p.destination_address}</p><p className="mt-1 text-xs text-slate-400">{p.destination_city} · {p.recipient_name} · {p.estimated_time||'Tiempo pendiente'}</p></div><div className="flex gap-2">{['Asignado a repartidor','Listo para despacho'].includes(p.status)&&<button disabled={busy===p.id} onClick={()=>start(p)} className="btn-primary">{busy===p.id?'Iniciando...':'Iniciar ruta'}</button>}{p.status==='En ruta'&&<Link href={`/repartidor/entrega/${p.id}`} className="btn-cyan">Registrar visita</Link>}{p.status==='No entregado'&&<Link href="/repartidor/fallidos" className="btn-secondary">Reintentar</Link>}</div></div>)}</div>:<EmptyState title="No tienes paradas activas"/>}</SectionCard></div>
+ </DashboardShell>
+}

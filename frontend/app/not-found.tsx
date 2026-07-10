@@ -1,0 +1,2 @@
+import Link from 'next/link'
+export default function NotFound(){return <main className="grid min-h-screen place-items-center bg-[#081126] p-6 text-center text-white"><div><p className="text-8xl font-black text-cyan-300">404</p><h1 className="mt-4 text-3xl font-black">Página no encontrada</h1><p className="mt-2 text-slate-400">La ruta solicitada no existe o fue movida.</p><Link href="/" className="btn-cyan mt-6">Volver al inicio</Link></div></main>}

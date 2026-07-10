@@ -1,0 +1,8 @@
+'use client'
+import { useEffect,useState } from 'react'
+import DashboardShell from '@/components/DashboardShell'
+import SectionCard from '@/components/SectionCard'
+import EmptyState from '@/components/EmptyState'
+import { Icons } from '@/components/icons'
+import { api,Notification,formatDate } from '@/lib/api'
+export default function Page(){const[rows,setRows]=useState<Notification[]>([]);async function load(){setRows(await api('/notifications'))}useEffect(()=>{load()},[]);async function mark(n:Notification){if(!n.read){await api(`/notifications/${n.id}/read`,{method:'PUT'});load()}}return <DashboardShell title="Notificaciones" subtitle="Alertas automáticas sobre tus paquetes y solicitudes."><SectionCard title={`${rows.filter(r=>!r.read).length} notificaciones sin leer`} description="Las actualizaciones más recientes aparecen primero.">{rows.length?<div className="divide-y divide-slate-100">{rows.map(n=><button onClick={()=>mark(n)} key={n.id} className="flex w-full gap-4 py-4 text-left hover:bg-slate-50"><div className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${n.read?'bg-slate-100 text-slate-400':'bg-cyan-50 text-cyan-700'}`}><Icons.bell className="h-5 w-5"/></div><div className="min-w-0 flex-1"><div className="flex items-start justify-between gap-4"><p className={`text-sm ${n.read?'text-slate-500':'font-bold text-slate-800'}`}>{n.message}</p>{!n.read&&<span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-500"/>}</div><p className="mt-1 text-xs text-slate-400">{formatDate(n.created_at)}</p></div></button>)}</div>:<EmptyState title="No tienes notificaciones" description="Aquí verás los cambios de estado y mensajes del sistema."/>}</SectionCard></DashboardShell>}

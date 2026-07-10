@@ -1,0 +1,12 @@
+services:
+  postgres:
+    ports: []
+
+  backend:
+    ports: []
+    environment:
+      APP_MODE: production
+
+  frontend:
+    ports:
+      - "3000:3000"

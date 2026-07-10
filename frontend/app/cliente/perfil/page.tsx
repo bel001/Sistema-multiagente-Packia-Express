@@ -1,0 +1,7 @@
+'use client'
+import { useEffect,useState } from 'react'
+import DashboardShell from '@/components/DashboardShell'
+import SectionCard from '@/components/SectionCard'
+import { getUser,User } from '@/lib/api'
+import { Icons } from '@/components/icons'
+export default function Page(){const[user,setUser]=useState<User|null>(null);useEffect(()=>setUser(getUser()),[]);return <DashboardShell title="Mi perfil" subtitle="Información de tu cuenta y preferencias de acceso."><div className="mx-auto max-w-3xl"><SectionCard title="Datos de la cuenta" description="La edición completa puede habilitarse mediante un flujo de verificación."><div className="flex flex-col gap-6 sm:flex-row"><div className="grid h-24 w-24 shrink-0 place-items-center rounded-3xl bg-[#081126] text-3xl font-black text-cyan-300">{user?.name?.slice(0,1)||'U'}</div><div className="grid flex-1 gap-5 sm:grid-cols-2">{[['Nombre',user?.name],['Correo',user?.email],['Teléfono',user?.phone||'No registrado'],['Rol','Cliente']].map(([k,v])=><div key={k}><p className="label">{k}</p><div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-semibold text-slate-700">{v||'—'}</div></div>)}</div></div><div className="mt-6 rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-sm text-cyan-900"><div className="flex gap-3"><Icons.shield className="h-5 w-5 shrink-0"/><p>Tu sesión usa autenticación JWT y las consultas se restringen a los paquetes asociados a tu cuenta.</p></div></div></SectionCard></div></DashboardShell>}
