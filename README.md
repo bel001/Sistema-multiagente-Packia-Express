@@ -1,8 +1,66 @@
-# PackIA Express 4.0 Enterprise
+# 📦 PackIA Express 4.0 Enterprise
 
-**Plataforma web operativa para una empresa de paquetería con automatización multiagente, control de estados, revisión humana, chatbot RAG local, trazabilidad y vistas especializadas por rol.**
+<div align="center">
+  <p><strong>Plataforma logística multiagente para gestionar envíos con trazabilidad y supervisión humana.</strong></p>
+  <p>FastAPI · Next.js · PostgreSQL · LangGraph · Docker</p>
+  <p>
+    <a href="#vistas-del-sistema">Explorar capturas</a> ·
+    <a href="#arquitectura">Arquitectura</a> ·
+    <a href="#inicio-local-con-docker">Ejecutar localmente</a> ·
+    <a href="#validación-ejecutada">Validación</a>
+  </p>
+</div>
 
-PackIA Express digitaliza el ciclo completo de un envío sin convertirlo en una secuencia ficticia. El cliente registra una solicitud; almacén confirma la recepción física y valida medidas; LangGraph coordina agentes especializados; los casos críticos se detienen para revisión humana; un repartidor inicia la ruta y registra cada visita; y el administrador gobierna métricas, usuarios, automatizaciones y auditoría.
+PackIA Express representa el ciclo operativo de un envío: el cliente registra la solicitud, el operador confirma la recepción física y valida el paquete, los agentes apoyan la clasificación, los casos de excepción pasan por revisión humana y el repartidor registra el resultado de cada visita. La aplicación separa las acciones de cliente, operador, repartidor y administrador.
+
+## Vistas del sistema
+
+Las capturas corresponden a las interfaces de este repositorio. Selecciona una imagen para abrir el PNG original.
+
+<table>
+  <tbody>
+    <tr>
+      <td width="50%" align="center">
+        <a href="docs/screenshots/packia-acceso.png"><img src="docs/screenshots/packia-acceso.png" alt="Inicio de sesión de PackIA Express con acceso por roles" width="420"></a>
+        <p><strong>Acceso por roles</strong><br><sub>Entrada al portal para los distintos perfiles.</sub></p>
+      </td>
+      <td width="50%" align="center">
+        <a href="docs/screenshots/packia-cliente.png"><img src="docs/screenshots/packia-cliente.png" alt="Panel del cliente con resumen y seguimiento de sus envíos" width="420"></a>
+        <p><strong>Panel del cliente</strong><br><sub>Resumen de envíos, alertas y seguimiento.</sub></p>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <a href="docs/screenshots/packia-envio.png"><img src="docs/screenshots/packia-envio.png" alt="Formulario guiado para registrar un nuevo envío" width="420"></a>
+        <p><strong>Registro de envío</strong><br><sub>Formulario por pasos con datos del destinatario y del paquete.</sub></p>
+      </td>
+      <td width="50%" align="center">
+        <a href="docs/screenshots/packia-revision.png"><img src="docs/screenshots/packia-revision.png" alt="Cola de revisión humana con acciones para aprobar, corregir o retener" width="420"></a>
+        <p><strong>Revisión humana</strong><br><sub>Gestión de excepciones con motivo y decisión documentada.</sub></p>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <a href="docs/screenshots/packia-admin.png"><img src="docs/screenshots/packia-admin.png" alt="Panel administrativo con métricas de paquetes y actividad de agentes" width="420"></a>
+        <p><strong>Centro de control</strong><br><sub>Indicadores operativos y actividad de automatización.</sub></p>
+      </td>
+      <td width="50%" align="center">
+        <a href="docs/screenshots/packia-repartidor.png"><img src="docs/screenshots/packia-repartidor.png" alt="Vista del repartidor con paquetes asignados y acciones de entrega" width="420"></a>
+        <p><strong>Jornada del repartidor</strong><br><sub>Ruta, entregas pendientes e intentos sujetos a las reglas operativas.</sub></p>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <a href="docs/screenshots/packia-seguimiento.png"><img src="docs/screenshots/packia-seguimiento.png" alt="Página pública para consultar el estado de un paquete" width="420"></a>
+        <p><strong>Seguimiento público</strong><br><sub>Consulta del estado con información limitada para proteger la privacidad.</sub></p>
+      </td>
+      <td width="50%" align="center">
+        <a href="docs/screenshots/packia-api-docs.png"><img src="docs/screenshots/packia-api-docs.png" alt="Documentación interactiva Swagger de la API de PackIA Express" width="420"></a>
+        <p><strong>API · Swagger</strong><br><sub>Documentación interactiva de los endpoints de FastAPI.</sub></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Qué cambió en la versión 4.0
 
